@@ -1,0 +1,4 @@
+interface:
+  display_name: "WhatIf Reviewer"
+  short_description: "Review coding output against Spec Kit."
+  default_prompt: "Use $whatif-reviewer: /whatif-reviewer {coding agent output, original plan, and Spec Kit requirement context}."

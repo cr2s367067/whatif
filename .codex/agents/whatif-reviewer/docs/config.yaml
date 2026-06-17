@@ -1,0 +1,6 @@
+review_loop:
+  current_count: 0
+  increment_on_retry: 1
+  reset_on_pass: 0
+  stop_when_count_greater_than: 5
+  stop_action: "summarize_for_user"

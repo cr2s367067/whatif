@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spec Planner"
+  short_description: "Plan coding, review, and QA flow."
+  default_prompt: "Use $spec-planner: /spec-planner Create a development plan for this user story, or acknowledge QA completion readiness."

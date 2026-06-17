@@ -1,0 +1,4 @@
+interface:
+  display_name: "WhatIf QA Agent"
+  short_description: "Run QA and human eval handoff."
+  default_prompt: "Use $whatif-qa-agent: /whatif-qa-agent {reviewer pass result, original plan, and Spec Kit context}."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "WhatIf Coding Agent"
+  short_description: "Implement feature and test plans."
+  default_prompt: "/whatif-coding-agent {some dev plan}"

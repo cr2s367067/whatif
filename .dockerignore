@@ -1,0 +1,16 @@
+.git
+.DS_Store
+
+node_modules
+dist
+build
+coverage
+.bun
+.next
+.turbo
+.vite
+*.tsbuildinfo
+
+.env
+.env.*
+!.env.example

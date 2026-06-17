@@ -1,0 +1,4 @@
+interface:
+  display_name: "WhatIf Memory Agent"
+  short_description: "Update concise project memory."
+  default_prompt: "Use $whatif-memory-agent: /whatif-memory-agent {QA completion packet from whatif-qa-agent}."

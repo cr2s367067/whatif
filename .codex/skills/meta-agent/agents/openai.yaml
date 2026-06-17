@@ -1,0 +1,4 @@
+interface:
+  display_name: "Meta Agent"
+  short_description: "Create project sub-agents from /meta-agent requests."
+  default_prompt: "/meta-agent Create a focused sub-agent for the described requirement."
