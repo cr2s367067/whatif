@@ -1,0 +1,9 @@
+{
+  "name": "@whatif/shared",
+  "type": "module",
+  "private": true,
+  "exports": {
+    "./types": "./src/types/index.ts",
+    "./contracts": "./src/contracts/index.ts"
+  }
+}

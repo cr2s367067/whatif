@@ -1,0 +1,430 @@
+openapi: 3.1.0
+info:
+  title: What if MVP Story Loop API
+  version: 0.1.0
+  description: Public web API contract for anonymous collaborative story loop.
+servers:
+  - url: http://localhost:9001
+paths:
+  /stories:
+    get:
+      summary: List public stories for the feed
+      parameters:
+        - name: tag
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [active, closed]
+      responses:
+        "200":
+          description: Public stories visible in the feed
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [stories]
+                properties:
+                  stories:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/StoryPreview"
+    post:
+      summary: Start a public story without login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [content]
+              properties:
+                content:
+                  type: string
+                seedSentenceId:
+                  type: string
+                  nullable: true
+      responses:
+        "201":
+          description: Story created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StoryDetail"
+        "400":
+          description: Invalid sentence or unavailable seed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /stories/{slug}:
+    get:
+      summary: Read public story detail and full chain
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Story detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StoryDetail"
+        "404":
+          description: Story not found or hidden
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /stories/{storyId}/lines:
+    post:
+      summary: Add one continuation sentence
+      parameters:
+        - name: storyId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [content, baseLatestLineId]
+              properties:
+                content:
+                  type: string
+                baseLatestLineId:
+                  type: string
+      responses:
+        "201":
+          description: Continuation added
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StoryDetail"
+        "400":
+          description: Invalid sentence
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Latest line changed before publication
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [error, latestLine]
+                properties:
+                  error:
+                    $ref: "#/components/schemas/Error"
+                  latestLine:
+                    $ref: "#/components/schemas/StoryLine"
+        "429":
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /seeds/random:
+    get:
+      summary: Get one predefined seed sentence
+      responses:
+        "200":
+          description: One seed from exactly 50 active predefined seeds
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SeedSentence"
+        "409":
+          description: Active seed set is not exactly 50
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /reactions:
+    post:
+      summary: React to a public story or story line without login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [targetType, targetId, reactionType]
+              properties:
+                targetType:
+                  type: string
+                  enum: [story, story_line]
+                targetId:
+                  type: string
+                reactionType:
+                  type: string
+                  enum: [like, funny, unexpected, emotional]
+      responses:
+        "201":
+          description: Reaction recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StoryReaction"
+        "400":
+          description: Invalid or hidden target
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /reports:
+    post:
+      summary: Report a story or line without login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [targetType, targetId, reason]
+              properties:
+                targetType:
+                  type: string
+                  enum: [story, story_line]
+                targetId:
+                  type: string
+                reason:
+                  type: string
+      responses:
+        "201":
+          description: Report saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Report"
+        "400":
+          description: Invalid report target or reason
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /moderation/reports:
+    get:
+      summary: List reports for moderator review
+      responses:
+        "200":
+          description: Report queue
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [reports]
+                properties:
+                  reports:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Report"
+  /moderation/actions:
+    post:
+      summary: Record moderation action
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [targetType, targetId, actionType, reason]
+              properties:
+                reportId:
+                  type: string
+                  nullable: true
+                targetType:
+                  type: string
+                  enum: [story, story_line]
+                targetId:
+                  type: string
+                actionType:
+                  type: string
+                  enum: [hide, unhide, resolve, reject]
+                reason:
+                  type: string
+      responses:
+        "201":
+          description: Moderation action recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ModerationAction"
+components:
+  schemas:
+    StoryPreview:
+      type: object
+      required: [id, slug, title, latestLine, lineCount, shareUrl]
+      properties:
+        id:
+          type: string
+        slug:
+          type: string
+        title:
+          type: string
+        latestLine:
+          $ref: "#/components/schemas/StoryLine"
+        lineCount:
+          type: integer
+        tagNames:
+          type: array
+          items:
+            type: string
+        shareUrl:
+          type: string
+    StoryDetail:
+      type: object
+      required: [id, slug, title, lines, latestLine, shareUrl, reactions]
+      properties:
+        id:
+          type: string
+        slug:
+          type: string
+        title:
+          type: string
+        lines:
+          type: array
+          items:
+            $ref: "#/components/schemas/StoryLine"
+        latestLine:
+          $ref: "#/components/schemas/StoryLine"
+        shareUrl:
+          type: string
+        reactions:
+          type: object
+          additionalProperties:
+            type: integer
+    StoryLine:
+      type: object
+      required: [id, storyId, content, orderIndex, moderationStatus, createdAt]
+      properties:
+        id:
+          type: string
+        storyId:
+          type: string
+        content:
+          type: string
+        orderIndex:
+          type: integer
+        sourceType:
+          type: string
+          enum: [manual, predefined_seed]
+        moderationStatus:
+          type: string
+          enum: [visible, pending_review, hidden, rejected]
+        createdAt:
+          type: string
+          format: date-time
+    SeedSentence:
+      type: object
+      required: [id, content]
+      properties:
+        id:
+          type: string
+        content:
+          type: string
+        genre:
+          type: string
+        tone:
+          type: string
+    StoryReaction:
+      type: object
+      required: [id, targetType, targetId, reactionType, createdAt]
+      properties:
+        id:
+          type: string
+        targetType:
+          type: string
+          enum: [story, story_line]
+        targetId:
+          type: string
+        reactionType:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+    Report:
+      type: object
+      required: [id, targetType, targetId, reason, status, riskLevel, createdAt]
+      properties:
+        id:
+          type: string
+        targetType:
+          type: string
+          enum: [story, story_line]
+        targetId:
+          type: string
+        reason:
+          type: string
+        status:
+          type: string
+          enum: [open, in_review, resolved]
+        riskLevel:
+          type: string
+          enum: [low, medium, high]
+        createdAt:
+          type: string
+          format: date-time
+    ModerationAction:
+      type: object
+      required: [id, targetType, targetId, actionType, reason, actorType, createdAt]
+      properties:
+        id:
+          type: string
+        reportId:
+          type: string
+          nullable: true
+        targetType:
+          type: string
+          enum: [story, story_line]
+        targetId:
+          type: string
+        actionType:
+          type: string
+          enum: [hide, unhide, resolve, reject]
+        reason:
+          type: string
+        actorType:
+          type: string
+          enum: [system, moderator]
+        createdAt:
+          type: string
+          format: date-time
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+        message:
+          type: string

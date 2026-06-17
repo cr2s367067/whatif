@@ -29,6 +29,30 @@ apps, branching story paths, leaderboards, badges, private rooms, classroom
 mode, multi-language story chains, complex recommendation systems, and complex
 social graph features.
 
+### Current Local Implementation
+
+Run commands:
+
+```bash
+bun install
+bun run dev:backend
+bun run dev:frontend
+```
+
+Default local URLs:
+
+- Frontend: `http://localhost:9000`
+- Backend: `http://localhost:9001`
+
+Implemented MVP surfaces:
+
+- Public feed and stable story detail URLs
+- Anonymous story start and continuation
+- One-sentence and 30-word validation
+- Exactly 50 predefined random seed sentences
+- Reactions, reports, high-risk auto-hide, and moderation review
+- Local demonstration gate: public UGC release should wait until safety verification is complete
+
 ---
 
 ## Target Audience

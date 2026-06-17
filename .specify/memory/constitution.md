@@ -1,22 +1,21 @@
 <!--
 Sync Impact Report
-Version change: 1.0.0 -> 1.1.0
+Version change: 1.1.0 -> 1.1.1
 Modified principles:
-- I. Core Story Loop First -> I. Core Story Loop First (expanded to include report/share loop proof)
-- III. Low-Friction Sentence Contribution -> III. Low-Friction Connected Contribution
-- V. MVP Scope Discipline: Seeds, Not AI -> V. MVP Scope Discipline: Seeds, Not Overbuild
+- I. Core Story Loop First -> I. Core Story Loop First (clarified line-by-line collaborative story thesis)
+- Audience and Positioning (clarified lightweight social game framing and expected story outcomes)
 Added sections:
-- Audience and Positioning
+- None
 Removed sections:
 - None
 Templates requiring updates:
-- ✅ .specify/templates/plan-template.md
-- ✅ .specify/templates/spec-template.md
-- ✅ .specify/templates/tasks-template.md
+- ✅ .specify/templates/plan-template.md (reviewed; no change required)
+- ✅ .specify/templates/spec-template.md (reviewed; no change required)
+- ✅ .specify/templates/tasks-template.md (reviewed; no change required)
 - ✅ .specify/templates/commands/*.md (directory not present in this checkout)
-- ✅ AGENTS.md
-- ✅ what_if_project_overview.md
-- ✅ what_if_spec_kit_web_first_no_login.md
+- ✅ AGENTS.md (reviewed; no change required)
+- ✅ what_if_project_overview.md (reviewed; already contains supplied framing)
+- ✅ what_if_spec_kit_web_first_no_login.md (reviewed; no change required)
 Follow-up TODOs: None
 -->
 # What if Constitution
@@ -29,9 +28,11 @@ stories, open a public story page, read the latest story line, add one short
 continuation sentence, see the story grow, react, report, share the story link,
 and return later to see what happened next. P1 scope MUST deliver a working
 slice of that loop before secondary discovery, analytics, personalization,
-visual polish, or post-MVP experiments expand. Rationale: the product succeeds
-only if collaborative sentence-by-sentence storytelling is immediate,
-repeatable, and easy to rejoin.
+visual polish, or post-MVP experiments expand. What if MUST treat each story as
+a line-by-line collaboration: one person writes a line, the next person
+continues it, and the story grows through everyone's imagination. Rationale:
+the product succeeds only if collaborative one-sentence storytelling is
+immediate, repeatable, surprising, and easy to rejoin.
 
 ### II. Web-First Shareable Public Experience
 The web app MUST be the first optimized product experience. Public story
@@ -92,7 +93,10 @@ app, social network, or native-first mobile app. User-facing MVP design, copy,
 and interaction patterns MUST optimize for mobile-first creative users,
 especially Gen Z and young Millennials around ages 16-24 who enjoy short-form
 storytelling, fandom, roleplay, writing prompts, interactive fiction, and
-creative social games.
+creative social games. The product MUST feel like a lightweight social game
+where many people create one story together and the result can become
+unexpected, funny, emotional, dramatic, or chaotic without requiring any one
+person to write a complete story alone.
 
 Secondary use by writing clubs, friend groups, fandom communities, language
 learners, classrooms, creative party-game users, and online communities MAY be
@@ -195,4 +199,4 @@ sentences, omits required safety controls for public UGC, hides public story
 sharing behind non-web flows, or adds post-MVP product surfaces without an
 approved scope amendment.
 
-**Version**: 1.1.0 | **Ratified**: 2026-06-03 | **Last Amended**: 2026-06-08
+**Version**: 1.1.1 | **Ratified**: 2026-06-03 | **Last Amended**: 2026-06-17

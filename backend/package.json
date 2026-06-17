@@ -1,0 +1,10 @@
+{
+  "name": "@whatif/backend",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun --hot src/api/server.ts",
+    "start": "bun src/api/server.ts",
+    "test": "bun test"
+  }
+}
