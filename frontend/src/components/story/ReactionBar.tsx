@@ -12,7 +12,7 @@ export function ReactionBar({ story, onReact }: ReactionBarProps) {
   return (
     <div className="reaction-bar" aria-label="Reactions">
       {(Object.keys(reactionLabels) as ReactionType[]).map((type) => (
-        <button key={type} onClick={() => onReact(type)}>
+        <button className="reaction-button" key={type} onClick={() => onReact(type)}>
           {reactionLabels[type]} {reactionCount(story, type)}
         </button>
       ))}

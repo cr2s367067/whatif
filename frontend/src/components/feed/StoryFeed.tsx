@@ -8,10 +8,10 @@ interface StoryFeedProps {
 
 export function StoryFeed({ stories, onOpen }: StoryFeedProps) {
   if (stories.length === 0) {
-    return <p className="muted">No public stories yet. Start the first one.</p>;
+    return <p className="empty-state">No public stories yet. Start the first one.</p>;
   }
   return (
-    <div className="stack">
+    <div className="story-card-grid">
       {stories.map((story) => (
         <StoryPreviewCard key={story.id} story={story} onOpen={onOpen} />
       ))}

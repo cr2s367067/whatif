@@ -56,24 +56,32 @@ export function StoryDetailPage({ slug }: { slug: string }) {
   }
 
   return (
-    <main className="page layout-grid">
-      <section className="stack">
-        <div>
-          <h1>{story.title}</h1>
+    <main className="page story-page layout-grid">
+      <section className="story-chain stack">
+        <div className="page-title-row story-title-row">
+          <div>
+            <p className="eyebrow">Open chain</p>
+            <h1>{story.title}</h1>
+          </div>
           <ShareStoryLink shareUrl={story.shareUrl} />
         </div>
-        <div className="panel stack">
-          {story.lines.map((line) => (
+        <div className="panel story-lines">
+          {story.lines.map((line, index) => (
             <article className="story-line" key={line.id}>
+              <span className="line-number">{String(index + 1).padStart(2, "0")}</span>
               <p>{line.content}</p>
-              <button onClick={() => setReportTarget({ targetType: "story_line", targetId: line.id })}>Report line</button>
+              <button className="line-action" onClick={() => setReportTarget({ targetType: "story_line", targetId: line.id })}>
+                Report
+              </button>
             </article>
           ))}
         </div>
         <ReactionBar story={story} targetType="story" targetId={story.id} onReact={react} />
-        <button onClick={() => setReportTarget({ targetType: "story", targetId: story.id })}>Report story</button>
+        <button className="quiet-action" onClick={() => setReportTarget({ targetType: "story", targetId: story.id })}>
+          Report story
+        </button>
       </section>
-      <aside className="stack">
+      <aside className="story-aside stack">
         <LatestLinePanel line={story.latestLine} />
         {error ? <p className="error">{error}</p> : null}
         <StoryComposer value={draft} label="Continue from the latest line" submitLabel="Add line" onChange={setDraft} onSubmit={addLine} />

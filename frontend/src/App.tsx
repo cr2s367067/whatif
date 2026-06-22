@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Home, PenLine, Plus, ShieldCheck } from "lucide-react";
 import { StoryDetailPage } from "./pages/StoryDetailPage";
 import { StoryFeedPage } from "./pages/StoryFeedPage";
 import { ModerationDashboardPage } from "./pages/ModerationDashboardPage";
@@ -35,18 +36,39 @@ export function App() {
 
   return (
     <div className="app-shell">
-      <header className="topbar">
-        <button className="brand" onClick={() => navigateTo("/")}>
-          What if
-        </button>
+      <aside className="side-rail">
+        <div className="rail-top">
+          <button className="brand" onClick={() => navigateTo("/")}>
+            <span className="brand-mark">Wi</span>
+            <span>
+              <strong>What if</strong>
+              <small>Story playground</small>
+            </span>
+          </button>
+          <button className="rail-create" onClick={() => navigateTo("/")}>
+            <Plus size={17} /> New story
+          </button>
+        </div>
         <nav className="nav-actions" aria-label="Primary">
-          <button onClick={() => navigateTo("/")}>Feed</button>
-          <button onClick={() => navigateTo("/moderation")}>Moderation</button>
+          <button className={route.name === "feed" ? "nav-button active" : "nav-button"} onClick={() => navigateTo("/")}>
+            <Home size={17} /> Feed
+          </button>
+          <button className={route.name === "story" ? "nav-button active" : "nav-button"} onClick={() => navigateTo("/")}>
+            <PenLine size={17} /> Stories
+          </button>
+          <button
+            className={route.name === "moderation" ? "nav-button active" : "nav-button"}
+            onClick={() => navigateTo("/moderation")}
+          >
+            <ShieldCheck size={17} /> Moderation
+          </button>
         </nav>
-      </header>
-      {route.name === "feed" ? <StoryFeedPage /> : null}
-      {route.name === "story" ? <StoryDetailPage slug={route.slug} /> : null}
-      {route.name === "moderation" ? <ModerationDashboardPage /> : null}
+      </aside>
+      <div className="app-content">
+        {route.name === "feed" ? <StoryFeedPage /> : null}
+        {route.name === "story" ? <StoryDetailPage slug={route.slug} /> : null}
+        {route.name === "moderation" ? <ModerationDashboardPage /> : null}
+      </div>
     </div>
   );
 }

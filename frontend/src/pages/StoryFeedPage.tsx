@@ -33,30 +33,52 @@ export function StoryFeedPage() {
   }
 
   return (
-    <main className="page layout-grid">
-      <section className="stack">
-        <div>
-          <h1>One sentence. Then someone else takes it somewhere weird.</h1>
-          <p className="muted">Browse public stories, add one short connected line, and see what happens next.</p>
+    <main className="page feed-page">
+      <section className="feed-hero">
+        <div className="feed-hero-inner">
+          <div className="hero-copy">
+            <p className="eyebrow">One line at a time</p>
+            <h1>What should happen next?</h1>
+            <p className="muted">Start a public story with one sentence, or jump into a chain someone already began.</p>
+          </div>
+          <div className="story-stage" aria-hidden="true">
+            <div className="stage-card stage-card-main">
+              <span>Prompt</span>
+              <strong>One sentence starts the room.</strong>
+            </div>
+            <div className="stage-card stage-card-next">
+              <span>Next player</span>
+              <strong>Continue the latest line.</strong>
+            </div>
+            <div className="stage-spark">?</div>
+          </div>
         </div>
         {error ? <p className="error">{error}</p> : null}
-        <StoryFeed stories={stories} onOpen={(slug) => navigateTo(`/stories/${slug}`)} />
-      </section>
-      <aside className="stack">
+        <StoryComposer
+          value={draft}
+          label="What should we work into a story?"
+          submitLabel="Start story"
+          variant="hero"
+          onChange={setDraft}
+          onSubmit={startStory}
+        />
         <SeedStarter
           onUse={(nextSeed) => {
             setSeed(nextSeed);
             setDraft(nextSeed.content);
           }}
         />
-        <StoryComposer
-          value={draft}
-          label="Start with one sentence"
-          submitLabel="Start story"
-          onChange={setDraft}
-          onSubmit={startStory}
-        />
-      </aside>
+      </section>
+      <section className="feed-section">
+        <div className="section-heading">
+          <div>
+            <p className="muted">Public stories</p>
+            <h2>Continue from an open thread</h2>
+          </div>
+          <span className="story-count">{stories.length} live</span>
+        </div>
+        <StoryFeed stories={stories} onOpen={(slug) => navigateTo(`/stories/${slug}`)} />
+      </section>
     </main>
   );
 }

@@ -14,12 +14,12 @@ export function ReportDialog({ targetType, targetId, reason, onReason, onCancel,
     <div className="dialog-backdrop" role="dialog" aria-modal="true">
       <div className="dialog stack">
         <h2>Report {targetType === "story" ? "story" : "line"}</h2>
-        <p className="muted">Target: {targetId}</p>
+        <p className="target-chip">Target: {targetId}</p>
         <div className="field">
           <label>Reason</label>
           <textarea value={reason} onChange={(event) => onReason(event.target.value)} />
         </div>
-        <div className="row">
+        <div className="row dialog-actions">
           <button onClick={onCancel}>Cancel</button>
           <button className="primary" disabled={!reason.trim()} onClick={onSubmit}>
             Submit report

@@ -23,12 +23,12 @@ export function SeedStarter({ onUse }: SeedStarterProps) {
   }
 
   return (
-    <section className="panel stack">
-      <div>
-        <h2>Need a first line?</h2>
-        <p className="muted">Starter help pulls from the fixed 50-sentence set.</p>
+    <section className="seed-starter">
+      <div className="seed-copy">
+        <strong>Start with an idea</strong>
+        <span>Fixed 50-sentence seed set</span>
       </div>
-      {seed ? <div className="story-line">{seed.content}</div> : null}
+      {seed ? <div className="seed-line">{seed.content}</div> : null}
       {error ? <p className="error">{error}</p> : null}
       <button onClick={loadSeed}>
         {seed ? <RefreshCcw size={16} /> : <WandSparkles size={16} />} {seed ? "Replace seed" : "Get seed"}
